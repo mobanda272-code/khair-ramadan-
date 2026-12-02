@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b241e">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src https://api.counterapi.dev; base-uri 'none'; form-action 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
@@ -510,10 +510,6 @@ body::before{
   </footer>
 </main>
 
-<div id="visit-counter" style="text-align:center; margin:16px 0; font-family:inherit; font-size:13px; opacity:0.7; color:var(--cream);">
-  عدد المشاهدات: <span id="views-count">جاري التحميل...</span>
-</div>
-
 <script>
 function setStatus(msg){
   const out=document.getElementById('copied');
@@ -633,20 +629,6 @@ function copyText(el, num, label){
   });
 
   requestAnimationFrame(step);
-})();
-
-(async function () {
-  const el = document.getElementById("views-count");
-  const ns = "mobanda272-code-github-io";
-  const key = "khair-ramadan";
-  try {
-    const res = await fetch(`https://api.counterapi.dev/v1/${ns}/${key}/up`);
-    if (!res.ok) throw new Error("Counter unavailable");
-    const data = await res.json();
-    el.textContent = data.count ?? "—";
-  } catch (e) {
-    el.textContent = "—";
-  }
 })();
 </script>
 </body>
