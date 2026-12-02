@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b241e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src https://api.counterapi.dev; base-uri 'none'; form-action 'none';">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="رمضان شهر الخير والرحمة | معًا نصنع الخير">
+<meta property="og:description" content="شارك في تجهيز مساعدات رمضانية للأسر الأكثر احتياجًا: بلح باللبن، شنط رمضان، ووجبات إفطار عبر إنستا باي أو أورنج كاش.">
+<title>رمضان شهر الخير | معًا نصنع الخير</title>
+<style>
+:root{
+  --bg-deep:#081c17;
+  --bg-mid:#143c30;
+  --emerald:#113b30;
+  --emerald-soft:#1d5444;
+  --gold:#dfae4c;
+  --gold-bright:#f7dc94;
+  --cream:#fffaf0;
+  --cream-card:#fffdf8;
+  --ink:#1f2d27;
+  --muted:#5c6b63;
+  --border:#e5d3ae;
+  --insta:#5b2ca0;
+  --orange:#f47721;
+  --wa:#1b8747;
+  --radius-xl:22px;
+  --radius-lg:17px;
+  --radius-md:12px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  color:var(--ink);
+  line-height:1.78;
+  font-size:15.5px;
+  background-color:var(--bg-deep);
+  background-image:
+    radial-gradient(circle at 14% 10%, rgba(223,174,76,.18), transparent 36%),
+    radial-gradient(circle at 86% 18%, rgba(247,220,148,.11), transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(29,84,68,.25), transparent 55%),
+    linear-gradient(150deg,#081c17 0%,#153e31 52%,#0b231d 100%);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.055;
+  background-image:
+    repeating-linear-gradient(60deg, rgba(247,220,148,.55) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(-60deg, rgba(247,220,148,.55) 0 1px, transparent 1px 28px);
+}
+
+.wrap{
+  position:relative;
+  z-index:1;
+  max-width:760px;
+  margin:0 auto;
+  padding:16px 13px 44px;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  background:rgba(12,35,29,.78);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(223,174,76,.34);
+  border-radius:14px;
+  padding:8px 12px;
+  margin-bottom:12px;
+  box-shadow:0 6px 18px rgba(0,0,0,.28);
+}
+.brand-badge{
+  color:#f7dc94;
+  font-size:13px;
+  font-weight:bold;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.top-links{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.top-chip{
+  color:#f8f1e1;
+  text-decoration:none;
+  font-size:12.5px;
+  padding:4px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(223,174,76,.28);
+  transition:background-color .18s ease,transform .15s ease;
+}
+.top-chip:hover{
+  background:rgba(223,174,76,.2);
+  transform:translateY(-1px);
+}
+
+@keyframes glowPulseWa{
+  0%,100%{box-shadow:0 0 0 0 rgba(52,211,115,.78),0 5px 15px rgba(27,135,71,.48)}
+  50%{box-shadow:0 0 19px 6px rgba(105,235,155,.94),0 6px 20px rgba(27,135,71,.72)}
+}
+@keyframes glowPulseInsta{
+  0%,100%{box-shadow:0 0 0 0 rgba(155,92,255,.75),0 5px 15px rgba(91,44,160,.48)}
+  50%{box-shadow:0 0 18px 5px rgba(188,140,255,.92),0 6px 18px rgba(91,44,160,.68)}
+}
+@keyframes glowPulseOrange{
+  0%,100%{box-shadow:0 0 0 0 rgba(255,149,66,.8),0 5px 15px rgba(244,119,33,.48)}
+  50%{box-shadow:0 0 18px 5px rgba(255,182,115,.94),0 6px 18px rgba(244,119,33,.68)}
+}
+@keyframes floatCrescent{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
+
+.hero{
+  position:relative;
+  color:#fff;
+  text-align:center;
+  padding:26px 18px 22px;
+  border:1.5px solid rgba(223,174,76,.62);
+  border-radius:var(--radius-xl);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(69,135,107,.45), rgba(14,43,35,.96) 70%);
+  box-shadow:0 16px 36px rgba(0,0,0,.42),0 0 28px rgba(223,174,76,.14),inset 0 1px 0 rgba(255,246,214,.25);
+}
+.crescent{
+  font-size:32px;
+  line-height:1.2;
+  display:inline-block;
+  animation:floatCrescent 3.2s ease-in-out infinite;
+}
+.hero h1{
+  color:var(--gold-bright);
+  font-size:clamp(24px,5.2vw,35px);
+  margin:6px 0 6px;
+  text-shadow:0 2px 12px rgba(0,0,0,.45);
+}
+.hero p{
+  margin:0 auto;
+  max-width:560px;
+  color:#f9f2e4;
+  font-size:15.5px;
+}
+
+.quick-donate{
+  display:inline-block;
+  margin-top:15px;
+  padding:9px 18px;
+  border-radius:999px;
+  background:var(--wa);
+  border:1px solid rgba(162,248,195,.88);
+  color:#fff;
+  text-decoration:none;
+  font-size:13.5px;
+  font-weight:bold;
+  animation:glowPulseWa 2.2s infinite ease-in-out;
+  transition:transform .12s ease,opacity .2s ease,background-color .2s ease;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.quick-donate:hover{opacity:.97;transform:translateY(-1px)}
+.quick-donate:active{transform:scale(.96)}
+.quick-donate.is-clicked{background:#126333;outline:3px solid var(--gold);outline-offset:2px}
+
+.card{
+  background:
+    linear-gradient(180deg, rgba(255,253,248,.98), rgba(255,248,232,.98));
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:18px 18px;
+  margin-top:14px;
+  box-shadow:0 10px 24px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.85);
+}
+.card h2{
+  color:var(--emerald);
+  margin:0 0 9px;
+  font-size:19.5px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.card p{margin:0 0 9px}
+.card p:last-child{margin-bottom:0}
+
+.verse{
+  background:linear-gradient(135deg,#f8eed8,#f1e2c2);
+  border-right:4px solid var(--gold);
+  border-left:1px solid rgba(223,174,76,.35);
+  padding:14px 16px;
+  border-radius:12px;
+  text-align:center;
+  font-size:19px;
+  font-weight:bold;
+  color:#263c30;
+  line-height:1.72;
+}
+.ref{
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  margin-top:6px;
+}
+
+.pillars{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin-top:12px;
+}
+.pillar{
+  background:var(--cream-card);
+  border:1px solid #e4d1ab;
+  border-radius:13px;
+  padding:11px 9px;
+  text-align:center;
+  box-shadow:0 3px 10px rgba(18,59,49,.06);
+  transition:transform .16s ease,border-color .16s ease;
+}
+.pillar:hover{
+  transform:translateY(-2px);
+  border-color:var(--gold);
+}
+.pillar .icon{font-size:23px;display:block;margin-bottom:3px;line-height:1.2}
+.pillar strong{display:block;color:var(--emerald);font-size:14.5px}
+.pillar span{font-size:12px;color:var(--muted);display:block;line-height:1.45;margin-top:2px}
+
+.impact-strip{
+  margin-top:12px;
+  padding:11px 13px;
+  border-radius:12px;
+  background:#f4ead4;
+  border:1px dashed #cfa85b;
+  color:#2b3d33;
+  font-size:13.5px;
+}
+
+.methods{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:11px;
+  margin-top:12px;
+}
+.method{
+  border:1px solid #e3cfab;
+  border-radius:15px;
+  padding:15px 13px;
+  text-align:center;
+  background:var(--cream-card);
+  box-shadow:0 4px 14px rgba(18,59,49,.07);
+}
+.method h3{margin:0 0 5px;color:var(--emerald);font-size:16.5px}
+.number{
+  font-size:19px;
+  font-weight:bold;
+  direction:ltr;
+  display:block;
+  letter-spacing:.4px;
+  margin:5px 0 10px;
+  color:#142821;
+}
+.btn-group{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
+
+.btn{
+  position:relative;
+  display:inline-block;
+  border:0;
+  border-radius:11px;
+  padding:9px 14px;
+  font-weight:bold;
+  text-decoration:none;
+  cursor:pointer;
+  font-size:13.5px;
+  transition:transform .12s ease,box-shadow .18s ease,opacity .2s ease,background-color .2s ease;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:hover{opacity:.96;transform:translateY(-1px)}
+.btn:active{transform:scale(.96)}
+.btn.is-clicked{outline:3px solid var(--gold);outline-offset:2px}
+
+.insta{
+  background:var(--insta);
+  color:#fff;
+  animation:glowPulseInsta 2.2s infinite ease-in-out;
+}
+.insta.is-clicked{background:#431c7c}
+
+.insta-copy{
+  background:#ede4f9;
+  color:#461f82;
+  border:1px solid #cbb6ec;
+  box-shadow:0 0 10px rgba(138,79,224,.32);
+}
+.insta-copy:hover{box-shadow:0 0 14px rgba(138,79,224,.55)}
+.insta-copy.is-clicked{background:#d6c4f2}
+
+.orange{
+  background:var(--orange);
+  color:#fff;
+  animation:glowPulseOrange 2.2s infinite ease-in-out;
+}
+.orange.is-clicked{background:#c9590e}
+
+.wa{
+  background:var(--wa);
+  color:#fff;
+  animation:glowPulseWa 2.2s infinite ease-in-out;
+}
+.wa.is-clicked{background:#126333}
+
+.note{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.45}
+
+.wa-box{
+  margin-top:13px;
+  padding:13px 15px;
+  background:#fff;
+  border:1.5px dashed #c8a662;
+  border-radius:15px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:11px;
+  flex-wrap:wrap;
+}
+.wa-info strong{display:block;color:var(--emerald);font-size:15px}
+.wa-info span{font-size:13px;color:var(--muted)}
+
+.status-msg{
+  text-align:center;
+  color:var(--emerald);
+  font-weight:bold;
+  font-size:13.5px;
+  margin-top:10px;
+  min-height:24px;
+  padding:5px 10px;
+  border-radius:10px;
+  transition:background-color .2s ease,border-color .2s ease;
+}
+.status-msg.active-feedback{
+  background:#e9f7ee;
+  border:1px solid #a9d9ba;
+}
+
+.bottom-actions{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+.ghost-btn{
+  background:rgba(255,250,240,.1);
+  color:#f9f1df;
+  border:1px solid rgba(223,174,76,.48);
+  border-radius:999px;
+  padding:7px 14px;
+  font-size:13px;
+  font-weight:bold;
+  text-decoration:none;
+  cursor:pointer;
+  transition:background-color .18s ease,transform .15s ease;
+}
+.ghost-btn:hover{
+  background:rgba(223,174,76,.22);
+  transform:translateY(-1px);
+}
+
+.footer{
+  text-align:center;
+  color:#f8edda;
+  padding:16px 8px 6px;
+  font-size:14px;
+}
+.footer-sub{
+  font-size:12px;
+  color:rgba(248,237,218,.72);
+  margin-top:4px;
+}
+
+@media(max-width:640px){
+  .pillars{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .pillar{padding:9px 6px}
+  .pillar strong{font-size:13px}
+  .pillar span{font-size:11px}
+}
+@media(max-width:560px){
+  .methods{grid-template-columns:1fr}
+  .card{padding:15px 14px}
+  .verse{font-size:16.5px}
+  .wa-box{flex-direction:column;text-align:center}
+  .topbar{justify-content:center}
+}
+</style>
+</head>
+<body>
+<main class="wrap" id="top">
+  <nav class="topbar" aria-label="تنقل سريع">
+    <span class="brand-badge">🌙 حملة الخير الرمضانية</span>
+    <div class="top-links">
+      <a class="top-chip" href="#ramadan-message">رسالة الخير</a>
+      <a class="top-chip" href="#donate-section">طرق التبرع</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="crescent">🌙 ✨</div>
+    <h1>رمضان شهر الخير والرحمة والعطاء</h1>
+    <p>معًا نصنع الخير ونكون سببًا في فرحة وستر غيرنا 🤍</p>
+    <a class="quick-donate" href="#donate-section" onclick="flashBtn(this, 'تم الانتقال إلى قسم التبرع')">انتقل مباشرة إلى طرق التبرع ↓</a>
+  </header>
+
+  <section class="card" id="ramadan-message">
+    <h2>رسالة خير شهر رمضان</h2>
+    <p>في رمضان تتضاعف البركة، وتفتح أبواب الخير لكل قلب حابب يشارك ويفرح غيره ولو بأبسط حاجة.</p>
+    <p>بنستعد بإذن الله لتجهيز وتوصيل مساعدات رمضانية للأسر الأكثر احتياجًا، عشان الفرحة تدخل كل بيت:</p>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="icon">🍶</span>
+        <strong>بلح باللبن</strong>
+        <span>تجهيز يومي للصائمين</span>
+      </div>
+      <div class="pillar">
+        <span class="icon">🛍️</span>
+        <strong>شنط رمضان</strong>
+        <span>مواد غذائية للأسر</span>
+      </div>
+      <div class="pillar">
+        <span class="icon">🍲</span>
+        <strong>وجبات إفطار</strong>
+        <span>وجبات ساخنة لمستحقيها</span>
+      </div>
+    </div>
+    <p class="impact-strip">وعلى قد اللي ربنا ييسره ويجمعه من تبرعات، هنشتغل ونعمل على قد الفلوس اللي هتيجي باللي ربنا يقدرنا عليه؛ لأن أي مساهمة مهما كانت بسيطة بتفرق، والجنيه على الجنيه بيكمّل شنطة أو وجبة وبيكون سبب في دعوة حلوة.</p>
+  </section>
+
+  <section class="card">
+    <h2>قال الله تعالى</h2>
+    <div class="verse">﴿وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ ۖ وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ﴾</div>
+    <div class="ref">[المائدة: 2]</div>
+  </section>
+
+  <section class="card" id="donate-section">
+    <h2>📢 شارك في الخير واختر طريقة التبرع</h2>
+    <p>حوّل مساهمتك بسهولة عبر إنستا باي أو أورنج كاش:</p>
+    <div class="methods">
+      <div class="method" id="instapay-box">
+        <h3>📲 إنستا باي</h3>
+        <span class="number">01157588524</span>
+        <div class="btn-group">
+          <a class="btn insta" id="instapay-btn" href="https://ipn.eg/S/banda2009/instapay/3YNkpr" target="_blank" rel="noopener noreferrer" onclick="flashBtn(this, 'تم فتح رابط إنستا باي')">التبرع عبر إنستا باي</a>
+          <button type="button" class="btn insta-copy" onclick="copyText(this, '01157588524', 'رقم إنستا باي')">نسخ الرقم</button>
+        </div>
+        <p class="note">يفتح رابط التحويل المباشر على إنستا باي</p>
+      </div>
+      <div class="method">
+        <h3>🟠 أورنج كاش</h3>
+        <span class="number" id="cash">01220534125</span>
+        <button type="button" class="btn orange" onclick="copyText(this, '01220534125', 'رقم أورنج كاش (محمد صلاح محمد)')">نسخ رقم أورنج كاش</button>
+        <p class="note">محمد صلاح محمد — التحويل عبر محفظة أورانج أو أي محفظة أو فوري</p>
+      </div>
+    </div>
+    <p id="copied" class="status-msg" aria-live="polite"></p>
+
+    <div class="wa-box">
+      <div class="wa-info">
+        <strong>💬 واتساب الاستفسار — محمد صلاح محمد</strong>
+        <span style="direction:ltr;display:inline-block">01290074573</span> — لأي استفسار أو تأكيد مساهمة
+      </div>
+      <a class="btn wa" href="https://wa.me/201290074573?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%85%D8%B9%D8%A7%D9%8A%D8%A7%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AD%D9%85%D9%84%D8%A9%20%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%20%D9%81%D9%8A%20%D8%B1%D9%85%D8%B6%D8%A7%D9%86" target="_blank" rel="noopener noreferrer" onclick="flashBtn(this, 'تم فتح واتساب الاستفسار')">تواصل واتساب</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <p><strong>لا تستصغر أي مبلغ؛ فربما تكون مساهمتك سببًا في إفطار صائم، أو بسمة طفل، أو تفريج كرب أسرة.</strong></p>
+    <p>خلينا إيد واحدة في الخير، وكل حاجة بنعملها على قد اللي بييجي واللي ربنا يقدرنا عليه، وربنا يبارك في كل من شارك أو دعا بظهر الغيب.</p>
+    <p>🤲 نسأل الله أن يبارك في كل من ساهم بنية صادقة، وأن يجعل أعمالنا خالصة لوجهه الكريم.</p>
+    <h2 style="text-align:center;margin-top:10px;display:block">كن شريكًا في الخير، وازرع أثرًا طيبًا ❤️</h2>
+    <p style="text-align:center;margin-bottom:0">رمضان كريم، وكل عام وأنتم إلى الله أقرب وبخير حال. 🌙</p>
+  </section>
+
+  <div class="bottom-actions">
+    <a class="ghost-btn" href="#donate-section">الذهاب للتبرع ↑</a>
+    <button type="button" class="ghost-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">الصعود للأعلى 🔝</button>
+  </div>
+
+  <footer class="footer">
+    <div>جزاكم الله خيرًا وتقبّل منكم صالح الأعمال 🤲</div>
+    <div class="footer-sub">صفحة خيرية متكاملة للعمل التطوعي في شهر رمضان المبارك</div>
+  </footer>
+</main>
+
+<div id="visit-counter" style="text-align:center; margin:16px 0; font-family:inherit; font-size:13px; opacity:0.7; color:var(--cream);">
+  عدد المشاهدات: <span id="views-count">جاري التحميل...</span>
+</div>
+
+<script>
+function setStatus(msg){
+  const out=document.getElementById('copied');
+  if(!out) return;
+  out.textContent=msg;
+  out.classList.add('active-feedback');
+}
+
+function flashBtn(el, msg){
+  if(!el) return;
+  el.classList.add('is-clicked');
+  if(msg) setStatus(msg);
+  setTimeout(()=>el.classList.remove('is-clicked'), 650);
+}
+
+function pulseButtonText(el, tempText){
+  if(!el || el.dataset.busy === '1') return;
+  const original = el.textContent;
+  el.dataset.busy = '1';
+  el.textContent = tempText;
+  setTimeout(()=>{
+    el.textContent = original;
+    el.dataset.busy = '0';
+  }, 2000);
+}
+
+function copyText(el, num, label){
+  flashBtn(el, '');
+  pulseButtonText(el, 'تم النسخ ✓');
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(num).then(()=>{
+      setStatus('تم نسخ '+label+': '+num);
+    }).catch(()=>fallback());
+  }else{
+    fallback();
+  }
+  function fallback(){
+    const t=document.createElement('textarea');
+    t.value=num;
+    document.body.appendChild(t);
+    t.select();
+    try{
+      document.execCommand('copy');
+      setStatus('تم نسخ '+label+': '+num);
+    }catch(e){
+      setStatus(label+': '+num);
+    }
+    t.remove();
+  }
+}
+
+(function(){
+  let done = false;
+  let moving = false;
+  let userTouched = false;
+  let targetY = 0;
+  const speed = 1.1;
+
+  function getMessageY(){
+    const el = document.getElementById('ramadan-message');
+    if(!el) return 0;
+    const rect = el.getBoundingClientRect();
+    const absTop = rect.top + window.scrollY;
+    const desired = absTop - 16;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    return Math.max(0, Math.min(maxScroll, desired));
+  }
+
+  function stopAutoOnUser(){
+    userTouched = true;
+    moving = false;
+    done = true;
+  }
+
+  ['pointerdown','touchstart','mousedown','wheel'].forEach(ev=>{
+    window.addEventListener(ev, stopAutoOnUser, {passive:true});
+  });
+
+  function step(){
+    if(!done && moving && !userTouched && document.visibilityState === 'visible'){
+      const current = window.scrollY;
+      if(current < targetY - 1){
+        const next = Math.min(targetY, current + speed);
+        window.scrollTo({top: next, behavior: 'instant'});
+      }else{
+        window.scrollTo({top: targetY, behavior: 'instant'});
+        moving = false;
+        done = true;
+        setTimeout(()=>{
+          if(!userTouched){
+            window.scrollTo({top: 0, behavior: 'smooth'});
+          }
+        }, 30000);
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  window.addEventListener('load', ()=>{
+    targetY = getMessageY();
+    if(targetY <= 2){
+      window.scrollTo({top: 0, behavior: 'instant'});
+      done = true;
+      setTimeout(()=>{
+        if(!userTouched){
+          window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+      }, 30000);
+    }else{
+      setTimeout(()=>{
+        if(!userTouched){
+          targetY = getMessageY();
+          moving = true;
+        }
+      }, 350);
+    }
+  });
+
+  requestAnimationFrame(step);
+})();
+
+(async function () {
+  const el = document.getElementById("views-count");
+  const ns = "mobanda272-code-github-io";
+  const key = "khair-ramadan";
+  try {
+    const res = await fetch(`https://api.counterapi.dev/v1/${ns}/${key}/up`);
+    if (!res.ok) throw new Error("Counter unavailable");
+    const data = await res.json();
+    el.textContent = data.count ?? "—";
+  } catch (e) {
+    el.textContent = "—";
+  }
+})();
+</script>
+</body>
+</html>
